@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HUYNH CUONG — Video Editor & Colorist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Nền video showreel tổng (đường dẫn khớp thư mục video/ của bạn) -->
+  <div class="video-stage">
+    <video id="bg-video" src="videos/showreel.mp4" muted playsinline preload="auto"></video>
+    <div class="video-vignette"></div>
+  </div>
+
+  <!-- Safe Frame 16:9 HUD -->
+  <div class="hud-overlay">
+    <div class="crop-mark crop-tl"></div>
+    <div class="crop-mark crop-tr"></div>
+    <div class="crop-mark crop-bl"></div>
+    <div class="crop-mark crop-br"></div>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">HC</span>
+      <span>HUYNH CUONG</span>
+    </div>
+    <div class="top-actions">
+      <a href="#projects" class="nav-link" data-i18n="nav_projects">DỰ ÁN</a>
+      <a href="#contact" class="nav-link" data-i18n="nav_contact">LIÊN HỆ</a>
+      <!-- Nút cài đặt chuyển đổi 3 ngôn ngữ VI / EN / JA -->
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="vi">VI</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ja">JA</button>
+      </div>
+      <div class="rec-indicator">
+        <span class="rec-dot"></span>
+        <span class="rec-text">REC</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- MỞ ĐẦU (HERO) -->
+    <section class="hero">
+      <div class="eyebrow" data-i18n="hero_eyebrow">00 / MASTER SEQUENCE — OSAKA 2026</div>
+      <h1>
+        VIDEO<br />
+        <span class="outline">EDITOR &amp;</span><br />
+        COLORIST
+      </h1>
+      <p class="lead" data-i18n="hero_lead">
+        Sáng tạo hình ảnh &amp; chỉnh màu chuyên nghiệp trên DaVinci Resolve. Cuộn xuống để xem các dự án đã phân loại.
+      </p>
+      <div class="scroll-hint" data-i18n="hero_hint">CUỘN XUỐNG ĐỂ LƯỚT DỰ ÁN</div>
+    </section>
+
+    <!-- THANH BỘ LỌC DANH MỤC -->
+    <section id="projects" class="filter-section">
+      <div class="filter-container">
+        <button class="filter-tab active" data-category="all">
+          <span data-i18n="cat_all">TẤT CẢ</span>
+          <span class="count">05</span>
+        </button>
+        <button class="filter-tab" data-category="phim">
+          <span data-i18n="cat_film">PHIM NGẮN</span>
+          <span class="count">01</span>
+        </button>
+        <button class="filter-tab" data-category="color">
+          <span data-i18n="cat_color">CHỈNH MÀU</span>
+          <span class="count">01</span>
+        </button>
+        <button class="filter-tab" data-category="anime">
+          <span data-i18n="cat_anime">ANIME</span>
+          <span class="count">01</span>
+        </button>
+        <button class="filter-tab" data-category="mv">
+          <span data-i18n="cat_mv">MV</span>
+          <span class="count">01</span>
+        </button>
+        <button class="filter-tab" data-category="cm">
+          <span data-i18n="cat_cm">CM / TVC</span>
+          <span class="count">01</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- DANH SÁCH DỰ ÁN -->
+    <div class="projects-list">
+
+      <!-- 01. PHIM NGẮN -->
+      <section class="project-section" data-cat="phim">
+        <div class="project-card reveal">
+          <div class="video-box">
+            <video class="preview-video" src="video/short-film.mp4" muted loop playsinline preload="metadata"></video>
+            <span class="video-badge">16:9 • SHORT FILM</span>
+            <div class="shimmer-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div class="eyebrow" data-i18n="p1_tag">01 / PHIM NGẮN</div>
+            <h2 data-i18n="p1_title">Director's Cut — 17 Min</h2>
+            <p data-i18n="p1_desc">
+              Dựng phim ngắn hoàn chỉnh, kiểm soát nhịp cảm xúc, đồng bộ thoại/SFX và mạch kể chuyện điện ảnh.
+            </p>
+            <div class="card-actions">
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="p1_btn">XEM FULL PHIM →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. CHỈNH MÀU -->
+      <section class="project-section" data-cat="color">
+        <div class="project-card reverse reveal">
+          <div class="video-box">
+            <video class="preview-video" src="video/color-grading.mp4" muted loop playsinline preload="metadata"></video>
+            <span class="video-badge">LOG → REC.709</span>
+            <div class="shimmer-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div class="eyebrow eyebrow-cyan" data-i18n="p2_tag">02 / CHỈNH MÀU</div>
+            <h2 data-i18n="p2_title">Cinematic Color Grading</h2>
+            <p data-i18n="p2_desc">
+              Xử lý color science, cân bằng skin tones và tạo sắc thái màu điện ảnh trên DaVinci Resolve.
+            </p>
+            <div class="card-actions">
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="p2_btn">XEM REEL MÀU →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. ANIME -->
+      <section class="project-section" data-cat="anime">
+        <div class="project-card reveal">
+          <div class="video-box">
+            <video class="preview-video" src="video/ai-anime.mp4" muted loop playsinline preload="metadata"></video>
+            <span class="video-badge">16:9 • ANIME AI</span>
+            <div class="shimmer-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div class="eyebrow" data-i18n="p3_tag">03 / ANIME</div>
+            <h2 data-i18n="p3_title">ANIME AI</h2>
+            <p data-i18n="p3_desc">
+              Phim hoạt hình AI điện ảnh, kết hợp góc máy, chuyển động mượt và âm thanh nền kể chuyện.
+            </p>
+            <div class="card-actions">
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="p3_btn">XEM TẬP FULL →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. MV -->
+      <section class="project-section" data-cat="mv">
+        <div class="project-card reverse reveal">
+          <div class="video-box">
+            <video class="preview-video" src="video/music-video.mp4" muted loop playsinline preload="metadata"></video>
+            <span class="video-badge">4K • MUSIC VIDEO</span>
+            <div class="shimmer-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div class="eyebrow eyebrow-cyan" data-i18n="p4_tag">04 / MUSIC VIDEO (MV)</div>
+            <h2 data-i18n="p4_title">Performance &amp; Narrative</h2>
+            <p data-i18n="p4_desc">
+              Dựng MV nhịp điệu nhanh, đồng bộ multicam, hiệu ứng chuyển cảnh theo beat và màu sắc cá tính.
+            </p>
+            <div class="card-actions">
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="p4_btn">XEM TRÊN YOUTUBE →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. CM / TVC -->
+      <section class="project-section" data-cat="cm">
+        <div class="project-card reveal">
+          <div class="video-box">
+            <video class="preview-video" src="video/commercial.mp4" muted loop playsinline preload="metadata"></video>
+            <span class="video-badge">CM / TVC • 60FPS</span>
+            <div class="shimmer-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div class="eyebrow" data-i18n="p5_tag">05 / CM / TVC</div>
+            <h2 data-i18n="p5_title">Spec TVC — VinFast VF 9</h2>
+            <p data-i18n="p5_desc">
+              Video quảng cáo ý niệm nhịp nhanh, SFX dồn dập, chuyển cảnh đồ họa và grading tương phản cao.
+            </p>
+            <div class="card-actions">
+              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="p5_btn">XEM TRÊN TIKTOK →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- LIÊN HỆ -->
+    <section id="contact">
+      <div class="contact-card reveal">
+        <div class="eyebrow" data-i18n="contact_tag">06 / FINAL MASTER</div>
+        <h2 data-i18n="contact_title">Sẵn sàng cho dự án tiếp theo?</h2>
+        <p data-i18n="contact_desc">
+          Liên hệ trực tiếp để hợp tác dựng phim ngắn, chỉnh màu, anime, MV hoặc CM/TVC.
+        </p>
+
+        <div class="contact-details">
+          <a href="mailto:vincenzo200156@gmail.com" class="contact-chip">
+            <span class="chip-label">EMAIL</span>
+            <span>vincenzo200156@gmail.com</span>
+          </a>
+          <a href="tel:07089682165" class="contact-chip">
+            <span class="chip-label">TEL</span>
+            <span>07089682165</span>
+          </a>
+        </div>
+
+        <div class="card-actions center">
+          <a href="#" class="btn btn-primary" id="scroll-top-btn" data-i18n="btn_top">XEM LẠI TỪ ĐẦU</a>
+          <a href="mailto:vincenzo200156@gmail.com" class="btn btn-ghost" data-i18n="btn_mail">GỬI EMAIL NGAY</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Timeline Scrubber đáy -->
+  <div class="timeline-bar">
+    <div class="timecode" id="timecode">00:00:00:00</div>
+    <div class="track-wrap">
+      <div class="track-fill" id="track-fill"></div>
+      <div class="playhead" id="playhead"></div>
+    </div>
+    <div class="track-status">SHOWREEL • 24 FPS</div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
